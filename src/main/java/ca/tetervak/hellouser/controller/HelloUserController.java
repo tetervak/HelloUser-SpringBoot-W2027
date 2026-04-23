@@ -4,10 +4,8 @@ import ca.tetervak.hellouser.model.AppUser;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
-import org.springframework.validation.BindingResult;
-import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.ModelAttribute;
+import org.springframework.web.bind.annotation.RequestParam;
 
 
 @Controller
@@ -15,27 +13,24 @@ import org.springframework.web.bind.annotation.ModelAttribute;
 public class HelloUserController {
 
     @GetMapping("/")
-    public String input(Model model){
+    public String input(){
         log.trace("called input()");
-        model.addAttribute("appUser", new AppUser());
         return "input";
     }
 
 
     @GetMapping("/output")
     public String output(
-            @Validated @ModelAttribute AppUser appUser,
-            BindingResult bindingResult,
-            Model model){
+            @RequestParam String userFirstName,
+            @RequestParam String userLastName,
+            Model model
+    ){
 
         log.trace("called output()");
-        log.debug("Received data: user = {}", appUser);
+        log.debug("Received data: userFirstName = {}, userLastName= {}", userFirstName, userLastName);
 
+        AppUser appUser = new AppUser(userFirstName, userLastName);
         model.addAttribute("appUser", appUser);
-
-        if(bindingResult.hasErrors()){
-            return "input";
-        }
 
         return "output";
     }
