@@ -15,19 +15,19 @@
 
         <p>
             <label for="fn">First Name:</label>
-            <input id ="fn" th:name="firstName">
+            <input id ="fn" th:name="userFirstName">
         </p>
 
         <p>
             <label for="ln">Last Name:</label>
-            <input id ="ln" th:name="lastName">
+            <input id ="ln" th:name="userLastName">
         </p>
 
         <input type="submit">
     </form>
 
     <p>
-        <a th:href="@{/output(firstName='Bart', lastName='Simpson')}">Hello Bart Simpson</a>
+        <a th:href="@{/output(userFirstName='Bart', userLastName='Simpson')}">Hello Bart Simpson</a>
     </p>
 
 </main>

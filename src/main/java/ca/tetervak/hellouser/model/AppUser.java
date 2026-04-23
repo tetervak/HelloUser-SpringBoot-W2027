@@ -3,40 +3,40 @@ package ca.tetervak.hellouser.model;
 @SuppressWarnings({"LombokGetterMayBeUsed","LombokSetterMayBeUsed"})
 public class AppUser {
 
-    private String firstName;
+    private String userFirstName;
 
-    private String lastName;
+    private String userLastName;
 
     public AppUser(String firstName, String lastName) {
-        this.firstName = firstName;
-        this.lastName = lastName;
+        this.userFirstName = firstName;
+        this.userLastName = lastName;
     }
 
     public AppUser() {
         this("","");
     }
 
-    public String getFirstName() {
-        return firstName;
+    public String getUserFirstName() {
+        return userFirstName;
     }
 
-    public void setFirstName(String firstName) {
-        this.firstName = firstName;
+    public void setUserFirstName(String userFirstName) {
+        this.userFirstName = userFirstName;
     }
 
-    public String getLastName() {
-        return lastName;
+    public String getUserLastName() {
+        return userLastName;
     }
 
-    public void setLastName(String lastName) {
-        this.lastName = lastName;
+    public void setUserLastName(String userLastName) {
+        this.userLastName = userLastName;
     }
 
     @Override
     public String toString() {
         return "AppUser{" +
-                "firstName='" + firstName + '\'' +
-                ", lastName='" + lastName + '\'' +
+                "userFirstName='" + userFirstName + '\'' +
+                ", userLastName='" + userLastName + '\'' +
                 '}';
     }
 }

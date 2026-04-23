@@ -21,15 +21,15 @@ public class HelloUserController {
 
     @GetMapping("/output")
     public String output(
-            @RequestParam String firstName,
-            @RequestParam String lastName,
+            @RequestParam String userFirstName,
+            @RequestParam String userLastName,
             Model model
     ){
 
         log.trace("called output()");
-        log.debug("Received data: firstName = {}, lastName= {}", firstName, lastName);
+        log.debug("Received data: userFirstName = {}, userLastName= {}", userFirstName, userLastName);
 
-        AppUser appUser = new AppUser(firstName, lastName);
+        AppUser appUser = new AppUser(userFirstName, userLastName);
         model.addAttribute("appUser", appUser);
 
         return "output";
