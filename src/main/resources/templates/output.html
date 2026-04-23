@@ -10,14 +10,14 @@
         <h1>Output</h1>
     </header>
     <main>
-        <h2>Hello <span th:text="|${appUser.firstName} ${appUser.lastName}|">Sheridan</span>!</h2>
+        <h2>Hello <span th:text="|${appUser.userFirstName} ${appUser.userLastName}|">Sheridan</span>!</h2>
 
         <p>
-            First Name: <span th:text="${appUser.firstName}">Harry</span>
+            First Name: <span th:text="${appUser.userFirstName}">Harry</span>
         </p>
 
         <p>
-            First Name: <span th:text="${appUser.lastName}">Potter</span>
+            First Name: <span th:text="${appUser.userLastName}">Potter</span>
         </p>
 
         <p>

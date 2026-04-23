@@ -2,7 +2,7 @@
 <html lang="en" xmlns:th="http://www.thymeleaf.org">
 <head>
     <meta charset="UTF-8">
-    <link rel="stylesheet" href="../static/css/main.css" th:href="@{/css/main.css}">
+    <link rel="stylesheet"  th:href="@{/css/main.css}" href="../static/css/main.css">
     <title>Input</title>
 </head>
 <body>
@@ -23,19 +23,19 @@
 
         <p>
             <label for="fn">First Name:</label>
-            <input id ="fn" th:field="*{firstName}">
+            <input id ="fn" type="text" th:field="*{userFirstName}">
         </p>
 
         <p>
             <label for="ln">Last Name:</label>
-            <input id ="ln" th:field="*{lastName}">
+            <input id ="ln" type="text" th:field="*{userLastName}">
         </p>
 
         <input type="submit">
     </form>
 
     <p>
-        <a th:href="@{/output(firstName='Bart', lastName='Simpson')}">Hello Bart Simpson</a>
+        <a th:href="@{/output(userFirstName='Bart', userLastName='Simpson')}">Hello Bart Simpson</a>
     </p>
 
 </main>
